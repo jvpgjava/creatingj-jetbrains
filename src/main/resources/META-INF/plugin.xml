@@ -40,6 +40,21 @@
                 class="io.github.jvpgjava.creatingj.jetbrains.actions.SignOutAction"
                 text="Sair da CreatingJ"
                 description="Encerrar sessão e remover credenciais do cofre do sistema" />
+            <separator />
+            <action
+                id="CreatingJ.ExplainSelection"
+                class="io.github.jvpgjava.creatingj.jetbrains.actions.ExplainSelectionAction"
+                text="Explicar Seleção"
+                description="Envia seleção ou arquivo ativo para explicação no Chat CreatingJ">
+                <add-to-group group-id="EditorPopupMenu" anchor="last" />
+            </action>
+            <action
+                id="CreatingJ.FixDiagnostics"
+                class="io.github.jvpgjava.creatingj.jetbrains.actions.FixDiagnosticsAction"
+                text="Corrigir Problemas do Arquivo"
+                description="Envia arquivo ativo e diagnósticos do editor para correção na CreatingJ">
+                <add-to-group group-id="EditorPopupMenu" anchor="last" />
+            </action>
         </group>
     </actions>
 </idea-plugin>
