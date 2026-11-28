@@ -55,6 +55,12 @@
                 description="Envia arquivo ativo e diagnósticos do editor para correção na CreatingJ">
                 <add-to-group group-id="EditorPopupMenu" anchor="last" />
             </action>
+            <separator />
+            <action
+                id="CreatingJ.RunAgent"
+                class="io.github.jvpgjava.creatingj.jetbrains.actions.RunAgentAction"
+                text="Executar Agente no Projeto"
+                description="Inicia execução do Agente CreatingJ com aprovação explícita e política local de segurança" />
         </group>
     </actions>
 </idea-plugin>
