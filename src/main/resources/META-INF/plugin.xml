@@ -8,10 +8,31 @@
     <extensions defaultExtensionNs="com.intellij">
         <applicationService
             serviceImplementation="io.github.jvpgjava.creatingj.jetbrains.settings.CreatingJSettingsState" />
+        <applicationService
+            serviceImplementation="io.github.jvpgjava.creatingj.jetbrains.auth.CreatingJAuthService" />
         <applicationConfigurable
             parentId="tools"
             instance="io.github.jvpgjava.creatingj.jetbrains.settings.CreatingJSettingsConfigurable"
             id="io.github.jvpgjava.creatingj.settings"
             displayName="CreatingJ" />
+        <notificationGroup
+            id="CreatingJ"
+            displayType="BALLOON" />
     </extensions>
+
+    <actions>
+        <group id="CreatingJ.MainGroup" text="CreatingJ" description="Ações do plugin CreatingJ Code" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last" />
+            <action
+                id="CreatingJ.SignIn"
+                class="io.github.jvpgjava.creatingj.jetbrains.actions.SignInAction"
+                text="Entrar na CreatingJ"
+                description="Autenticar na plataforma CreatingJ via PKCE S256" />
+            <action
+                id="CreatingJ.SignOut"
+                class="io.github.jvpgjava.creatingj.jetbrains.actions.SignOutAction"
+                text="Sair da CreatingJ"
+                description="Encerrar sessão e remover credenciais do cofre do sistema" />
+        </group>
+    </actions>
 </idea-plugin>
