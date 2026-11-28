@@ -11,7 +11,14 @@ import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.progress.Task
+import com.intellij.openapi.project.Project
+import com.intellij.openapi.ui.ComboBox
+import com.intellij.openapi.ui.DialogWrapper
 import com.intellij.openapi.ui.Messages
+import com.intellij.ui.components.JBLabel
+import java.awt.BorderLayout
+import javax.swing.JComponent
+import javax.swing.JPanel
 import io.github.jvpgjava.creatingj.jetbrains.agent.AgentCoordinator
 import io.github.jvpgjava.creatingj.jetbrains.agent.ProposalOutcomeStatus
 import io.github.jvpgjava.creatingj.jetbrains.auth.CreatingJAuthService
@@ -86,14 +93,10 @@ class RunAgentAction : AnAction(
                         var chosenIdx = -1
                         ApplicationManager.getApplication().invokeAndWait {
                             val names = projectsPage.items.map { "${it.name} (${it.slug})" }.toTypedArray()
-                            chosenIdx = Messages.showChooseDialog(
-                                project,
-                                "Selecione o projeto CreatingJ de destino:",
-                                "CreatingJ — Selecionar Projeto",
-                                Messages.getQuestionIcon(),
-                                names,
-                                names.first(),
-                            )
+                            val dialog = ProjectChooserDialog(project, names)
+                            if (dialog.showAndGet()) {
+                                chosenIdx = dialog.selectedIndex
+                            }
                         }
                         if (chosenIdx < 0) return
                         projectsPage.items[chosenIdx]
@@ -150,5 +153,27 @@ class RunAgentAction : AnAction(
                 }
             }
         })
+    }
+}
+
+private class ProjectChooserDialog(
+    project: Project,
+    items: Array<String>,
+) : DialogWrapper(project) {
+    private val comboBox = ComboBox(items)
+
+    val selectedIndex: Int
+        get() = comboBox.selectedIndex
+
+    init {
+        title = "CreatingJ — Selecionar Projeto"
+        init()
+    }
+
+    override fun createCenterPanel(): JComponent {
+        return JPanel(BorderLayout(0, 6)).apply {
+            add(JBLabel("Selecione o projeto CreatingJ de destino:"), BorderLayout.NORTH)
+            add(comboBox, BorderLayout.CENTER)
+        }
     }
 }
