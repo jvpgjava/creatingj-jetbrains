@@ -10,6 +10,13 @@
             serviceImplementation="io.github.jvpgjava.creatingj.jetbrains.settings.CreatingJSettingsState" />
         <applicationService
             serviceImplementation="io.github.jvpgjava.creatingj.jetbrains.auth.CreatingJAuthService" />
+        <projectService
+            serviceImplementation="io.github.jvpgjava.creatingj.jetbrains.ui.CreatingJProjectService" />
+        <toolWindow
+            id="CreatingJ"
+            anchor="right"
+            icon="/icons/creatingj-toolwindow.svg"
+            factoryClass="io.github.jvpgjava.creatingj.jetbrains.ui.CreatingJToolWindowFactory" />
         <applicationConfigurable
             parentId="tools"
             instance="io.github.jvpgjava.creatingj.jetbrains.settings.CreatingJSettingsConfigurable"
