@@ -1,0 +1,17 @@
+<idea-plugin>
+    <id>io.github.jvpgjava.creatingj</id>
+    <name>CreatingJ Code</name>
+    <vendor url="https://github.com/jvpgjava/creatingj-jetbrains">João Vitor Prestes Grando</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService
+            serviceImplementation="io.github.jvpgjava.creatingj.jetbrains.settings.CreatingJSettingsState" />
+        <applicationConfigurable
+            parentId="tools"
+            instance="io.github.jvpgjava.creatingj.jetbrains.settings.CreatingJSettingsConfigurable"
+            id="io.github.jvpgjava.creatingj.settings"
+            displayName="CreatingJ" />
+    </extensions>
+</idea-plugin>

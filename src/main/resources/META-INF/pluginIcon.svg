@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="cjGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="34" height="34" rx="10" fill="url(#cjGrad)" />
+  <rect x="9" y="10" width="22" height="16" rx="5" fill="#0B1120" />
+  <path d="M14.5 18.5C15.3 17.1 16.9 17.1 17.7 18.5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M22.3 18.5C23.1 17.1 24.7 17.1 25.5 18.5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M15 29.5H25" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round" />
+</svg>
